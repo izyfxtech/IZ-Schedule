@@ -1,13 +1,12 @@
-const CACHE_NAME = 'iz-schedule-v2';
+const CACHE_NAME = 'iz-schedule-v3';
 const FONTS_CACHE = 'iz-fonts-v1';
-const BASE = '/IZ-Schedule';
 
 const PRECACHE_ASSETS = [
-  `${BASE}/`,
-  `${BASE}/index.html`,
-  `${BASE}/manifest.json`,
-  `${BASE}/icons/icon-192.png`,
-  `${BASE}/icons/icon-512.png`,
+  './',
+  './index.html',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
 ];
 
 const FONT_ORIGINS = [
@@ -66,7 +65,10 @@ self.addEventListener('fetch', event => {
 
   // index.html — network-first so updates deploy immediately.
   // Falls back to cache only when offline.
-  if (url.pathname === `${BASE}/` || url.pathname === `${BASE}/index.html`) {
+  if (
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
@@ -75,7 +77,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match(`${BASE}/index.html`))
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }
@@ -95,7 +97,7 @@ self.addEventListener('fetch', event => {
         return response;
       }).catch(() => {
         if (event.request.mode === 'navigate') {
-          return caches.match(`${BASE}/index.html`);
+          return caches.match('./index.html');
         }
       });
     })
@@ -107,8 +109,8 @@ self.addEventListener('push', event => {
   const data = event.data ? event.data.json() : { title: 'IZ', body: 'Schedule reminder' };
   self.registration.showNotification(data.title || 'IZ', {
     body: data.body || '',
-    icon: `${BASE}/icons/icon-192.png`,
-    badge: `${BASE}/icons/icon-192.png`,
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
     vibrate: [200, 100, 200],
     tag: 'iz-reminder',
   });
